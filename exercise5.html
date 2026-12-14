@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhilHealth Claim Form 1 (CF-1)</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #eee;
+    color: #111;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.page {
+    max-width: 980px;
+    margin: auto;
+    background: white;
+    border: 2px solid #222;
+    padding: 12px;
+}
+
+.header {
+    display: grid;
+    grid-template-columns: 190px 1fr 170px;
+    gap: 10px;
+    align-items: center;
+    text-align: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #173b65;
+}
+
+.logo small {
+    display: block;
+    font-size: 10px;
+    font-style: italic;
+}
+
+.republic {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-style: italic;
+}
+
+.corporation {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.address {
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+.form-code {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.form-code small {
+    display: block;
+    font-size: 13px;
+}
+
+.series {
+    margin-top: 8px;
+    font-size: 11px;
+}
+
+.series input {
+    width: 22px;
+    height: 22px;
+    border: 1px solid #333;
+    margin: 0 1px;
+}
+
+.reminders {
+    border-top: 2px solid #222;
+    border-bottom: 2px solid #222;
+    padding: 7px 5px;
+    font-size: 10px;
+    line-height: 1.45;
+}
+
+.reminders strong {
+    font-size: 12px;
+}
+
+.section-title {
+    background: #222;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    padding: 6px;
+    margin: 0 -12px;
+    font-size: 14px;
+}
+
+.section-note {
+    font-size: 10px;
+    font-weight: normal;
+}
+
+.form-section {
+    border-bottom: 1px solid #222;
+    padding: 7px 0 9px;
+}
+
+.field {
+    min-width: 0;
+}
+
+.field label,
+.field-title {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+select {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    border-bottom: 1px dotted #333;
+    border-radius: 0;
+    padding: 5px 3px;
+    font: 13px Arial;
+    background: transparent;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    background: #fffbe6;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.grid-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 7px 0;
+}
+
+.check {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #222;
+}
+
+.pin {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+}
+
+.pin input {
+    width: 24px;
+    height: 26px;
+    border: 1px solid #333;
+    text-align: center;
+    font-size: 13px;
+}
+
+.date-parts {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.date-parts input {
+    width: 32px;
+    height: 25px;
+    border: 1px solid #333;
+    text-align: center;
+}
+
+.hint {
+    text-align: center;
+    font-size: 9px;
+    margin-top: 2px;
+}
+
+.line-field {
+    margin-top: 9px;
+}
+
+.signature {
+    border-bottom: 1px solid #333;
+    height: 30px;
+    margin: 8px 8px 3px;
+}
+
+.signature-label {
+    text-align: center;
+    font-size: 10px;
+}
+
+.cert-text {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+    margin: 10px 15px;
+}
+
+.cert-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    padding: 0 10px;
+}
+
+.small {
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.thumb-box {
+    width: 130px;
+    height: 85px;
+    border: 3px solid #222;
+    margin: 5px auto;
+}
+
+.employer-cert {
+    padding: 8px;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.official-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 8px 20px;
+}
+
+.official-box div {
+    border: 1px solid #333;
+    min-height: 45px;
+    padding: 8px;
+    font-size: 10px;
+}
+
+.actions {
+    max-width: 980px;
+    margin: 12px auto;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+button {
+    border: 0;
+    padding: 10px 18px;
+    background: #173b65;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button.secondary {
+    background: #555;
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 5px;
+    }
+
+    .page {
+        padding: 7px;
+    }
+
+    .header {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .header-center {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .form-code {
+        font-size: 38px;
+    }
+
+    .grid-4,
+    .grid-5 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-3 {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .cert-grid,
+    .official-box {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        margin-left: -7px;
+        margin-right: -7px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .page {
+        max-width: none;
+        border: 2px solid #222;
+    }
+
+    .actions {
+        display: none;
+    }
+
+    input,
+    select {
+        print-color-adjust: exact;
+    }
+}
+</style>
+</head>
+
+<body>
+    <div class="bottom-nav">
+        <a href="index.html" class="btn-back">Back to Homepage</a>
+    </div> 
+    
+<form id="cf1Form">
+
+<div class="page">
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="logo">
+        ● PhilHealth
+        <small>Your Partner in Health</small>
+    </div>
+
+    <div class="header-center">
+
+        <div class="republic">
+            Republic of the Philippines
+        </div>
+
+        <div class="corporation">
+            PHILIPPINE HEALTH INSURANCE CORPORATION
+        </div>
+
+        <div class="address">
+            Citystate Centre 709 Shaw Boulevard, Pasig City<br>
+            Call Center (02) 441-7442 • Trunkline (02) 441-7444<br>
+            www.philhealth.gov.ph<br>
+            email: actioncenter@philhealth.gov.ph
+        </div>
+
+    </div>
+
+    <div>
+
+        <div class="small">
+            The form may be reproduced and<br>
+            is NOT FOR SALE
+        </div>
+
+        <div class="form-code">
+            CF-1
+            <small>(Claim Form 1)</small>
+        </div>
+
+        <div class="small">
+            Revised September 2018
+        </div>
+
+        <div class="series">
+            Series #
+            <span class="pin">
+                <input maxlength="1">
+                <input maxlength="1">
+                <input maxlength="1">
+                <input maxlength="1">
+                <input maxlength="1">
+                <input maxlength="1">
+                <input maxlength="1">
+                <input maxlength="1">
+                <input maxlength="1">
+                <input maxlength="1">
+            </span>
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- IMPORTANT REMINDERS -->
+
+<div class="reminders">
+
+<strong>IMPORTANT REMINDERS:</strong><br>
+
+PLEASE WRITE IN CAPITAL LETTERS AND CHECK THE APPROPRIATE BOXES.<br>
+
+For local availment, this form together with other PhilHealth claim forms and other supporting documents should be filed within 60 days from date of discharge.<br>
+
+For availment of benefits abroad, the form together with other supporting documents should be filed within 180 days from date of discharge.<br>
+
+Representatives of the Health Care Institutions (HCI) shall assist the member/authorized representative in filling out this form.<br>
+
+All information provided in this form are necessary. Claim forms with incomplete information shall not be processed.<br>
+
+FALSE/INCORRECT INFORMATION OR MISREPRESENTATION SHALL BE SUBJECT TO CRIMINAL, CIVIL OR ADMINISTRATIVE LIABILITIES.
+
+</div>
+
+
+<!-- PART I -->
+
+<h2 class="section-title">
+PART I - MEMBER INFORMATION
+</h2>
+
+<section class="form-section">
+
+<div class="field">
+
+<label>
+1. PhilHealth Identification Number (PIN) of Member:
+</label>
+
+<div class="pin">
+    <input maxlength="2"> -
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1"> -
+    <input maxlength="1">
+</div>
+
+</div>
+
+
+<div class="grid-2" style="margin-top:10px">
+
+<div class="field">
+
+<label>2. Name of Member:</label>
+
+<div class="grid-4">
+
+    <div>
+        <input type="text" name="member_last">
+        <div class="hint">Last Name</div>
+    </div>
+
+    <div>
+        <input type="text" name="member_first">
+        <div class="hint">First Name</div>
+    </div>
+
+    <div>
+        <input type="text" name="member_suffix">
+        <div class="hint">Name Extension (JR/SR/II)</div>
+    </div>
+
+    <div>
+        <input type="text" name="member_middle">
+        <div class="hint">Middle Name</div>
+    </div>
+
+</div>
+</div>
+
+<div class="field">
+
+<label>3. Date of Birth:</label>
+
+<input type="date" name="member_birth">
+
+</div>
+
+</div>
+
+
+<div class="field" style="margin-top:12px">
+
+<label>4. Mailing Address:</label>
+
+<div class="grid-5">
+
+    <div>
+        <input type="text" name="unit">
+        <div class="hint">Unit/Room No./Floor</div>
+    </div>
+
+    <div>
+        <input type="text" name="building">
+        <div class="hint">Building Name</div>
+    </div>
+
+    <div>
+        <input type="text" name="lot">
+        <div class="hint">Lot/Blk/House/Bldg. No.</div>
+    </div>
+
+    <div>
+        <input type="text" name="street">
+        <div class="hint">Street</div>
+    </div>
+
+    <div>
+        <input type="text" name="subdivision">
+        <div class="hint">Subdivision/Village</div>
+    </div>
+
+    <div>
+        <input type="text" name="barangay">
+        <div class="hint">Barangay</div>
+    </div>
+
+    <div>
+        <input type="text" name="city">
+        <div class="hint">City/Municipality</div>
+    </div>
+
+    <div>
+        <input type="text" name="province">
+        <div class="hint">Province</div>
+    </div>
+
+    <div>
+        <input type="text" name="country">
+        <div class="hint">Country</div>
+    </div>
+
+    <div>
+        <input type="text" name="zip">
+        <div class="hint">Zip Code</div>
+    </div>
+
+</div>
+</div>
+
+
+<div class="grid-2" style="margin-top:12px">
+
+<div class="field">
+
+<label>5. Sex:</label>
+
+<div class="row">
+
+    <label class="check">
+        <input type="radio" name="member_sex" value="Male">
+        Male
+    </label>
+
+    <label class="check">
+        <input type="radio" name="member_sex" value="Female">
+        Female
+    </label>
+
+</div>
+</div>
+
+
+<div class="field">
+
+<label>6. Contact Information:</label>
+
+<div class="grid-3">
+
+    <div>
+        <input type="tel" name="landline">
+        <div class="hint">Landline No. (Area Code + Tel. No.)</div>
+    </div>
+
+    <div>
+        <input type="tel" name="mobile">
+        <div class="hint">Mobile No.</div>
+    </div>
+
+    <div>
+        <input type="email" name="email">
+        <div class="hint">Email Address</div>
+    </div>
+
+</div>
+</div>
+
+</div>
+
+
+<div class="row">
+
+<strong style="font-size:12px">
+7. Patient is the member?
+</strong>
+
+<label class="check">
+    <input type="radio" name="patient_is_member" value="Yes">
+    Yes, Proceed to Part III
+</label>
+
+<label class="check">
+    <input type="radio" name="patient_is_member" value="No">
+    No, Proceed to Part II
+</label>
+
+</div>
+
+</section>
+
+
+<!-- PART II -->
+
+<h2 class="section-title">
+
+PART II - PATIENT INFORMATION
+
+<span class="section-note">
+(To be filled-out only if the patient is a dependent)
+</span>
+
+</h2>
+
+
+<section class="form-section">
+
+<label class="field-title">
+1. PhilHealth Identification Number (PIN) of Dependent:
+</label>
+
+<div class="pin">
+
+    <input maxlength="2"> -
+
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1"> -
+
+    <input maxlength="1">
+
+</div>
+
+
+<div class="grid-2" style="margin-top:10px">
+
+<div class="field">
+
+<label>2. Name of Patient:</label>
+
+<div class="grid-4">
+
+    <div>
+        <input type="text" name="patient_last">
+        <div class="hint">Last Name</div>
+    </div>
+
+    <div>
+        <input type="text" name="patient_first">
+        <div class="hint">First Name</div>
+    </div>
+
+    <div>
+        <input type="text" name="patient_suffix">
+        <div class="hint">Name Extension (JR/SR/II)</div>
+    </div>
+
+    <div>
+        <input type="text" name="patient_middle">
+        <div class="hint">Middle Name</div>
+    </div>
+
+</div>
+</div>
+
+
+<div class="field">
+
+<label>3. Date of Birth:</label>
+
+<input type="date" name="patient_birth">
+
+</div>
+
+</div>
+
+
+<div class="grid-2" style="margin-top:10px">
+
+<div>
+
+<strong style="font-size:12px">
+4. Relationship to Member:
+</strong>
+
+<div class="row">
+
+    <label class="check">
+        <input type="checkbox" name="relationship" value="Child">
+        Child
+    </label>
+
+    <label class="check">
+        <input type="checkbox" name="relationship" value="Parent">
+        Parent
+    </label>
+
+    <label class="check">
+        <input type="checkbox" name="relationship" value="Spouse">
+        Spouse
+    </label>
+
+</div>
+</div>
+
+
+<div>
+
+<strong style="font-size:12px">
+5. Sex:
+</strong>
+
+<div class="row">
+
+    <label class="check">
+        <input type="radio" name="patient_sex" value="Male">
+        Male
+    </label>
+
+    <label class="check">
+        <input type="radio" name="patient_sex" value="Female">
+        Female
+    </label>
+
+</div>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PART III -->
+
+<h2 class="section-title">
+PART III - MEMBER CERTIFICATION
+</h2>
+
+
+<section class="form-section">
+
+<p class="cert-text">
+
+Under the penalty of law, I attest that the information I provided in this Form are true and accurate to the best of my knowledge.
+
+</p>
+
+
+<div class="cert-grid">
+
+<div>
+
+    <div class="signature"></div>
+
+    <div class="signature-label">
+        Signature Over Printed Name of Member
+    </div>
+
+    <div class="row small">
+        Date Signed:
+        <input type="date" name="member_date_signed"
+        style="max-width:160px">
+    </div>
+
+    <p class="small">
+
+    If member/representative is unable to write, put right thumbmark. Member/Representative should be assisted by an HCI representative. Check the appropriate box.
+
+    </p>
+
+    <label class="check">
+        <input type="checkbox" name="thumbmark_member">
+        Member
+    </label>
+
+    <label class="check">
+        <input type="checkbox" name="thumbmark_representative">
+        Representative
+    </label>
+
+    <div class="thumb-box"></div>
+
+</div>
+
+
+<div>
+
+    <div class="signature"></div>
+
+    <div class="signature-label">
+        Signature Over Printed Name of Member's Representative
+    </div>
+
+    <div class="row small">
+        Date Signed:
+        <input type="date" name="representative_date_signed"
+        style="max-width:160px">
+    </div>
+
+    <div class="small">
+        Relationship of the representative to the member:
+    </div>
+
+    <div class="row">
+
+        <label class="check">
+            <input type="checkbox" name="rep_relation" value="Spouse">
+            Spouse
+        </label>
+
+        <label class="check">
+            <input type="checkbox" name="rep_relation" value="Child">
+            Child
+        </label>
+
+        <label class="check">
+            <input type="checkbox" name="rep_relation" value="Parent">
+            Parent
+        </label>
+
+        <label class="check">
+            <input type="checkbox" name="rep_relation" value="Sibling">
+            Sibling
+        </label>
+
+        <label class="check">
+            <input type="checkbox" name="rep_relation" value="Others">
+            Others
+        </label>
+
+    </div>
+
+    <div class="small">
+        Reason for signing on behalf of the member:
+    </div>
+
+    <div class="row">
+
+        <label class="check">
+            <input type="checkbox" name="rep_reason" value="Incapacitated">
+            Member is incapacitated
+        </label>
+
+        <label class="check">
+            <input type="checkbox" name="rep_reason" value="Other">
+            Other reasons:
+        </label>
+
+        <input type="text" name="other_reason"
+        style="max-width:180px">
+
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PART IV -->
+
+<h2 class="section-title">
+
+PART IV - EMPLOYER'S CERTIFICATION
+
+<span class="section-note">
+(for employed members only)
+</span>
+
+</h2>
+
+
+<section class="form-section">
+
+<div class="grid-2">
+
+<div class="field">
+
+<label>
+1. PhilHealth Employer Number (PEN):
+</label>
+
+<div class="pin">
+
+    <input maxlength="2"> -
+
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1"> -
+
+    <input maxlength="1">
+
+</div>
+
+</div>
+
+
+<div class="field">
+
+<label>2. Contact No.:</label>
+
+<input type="tel" name="employer_contact">
+
+</div>
+
+</div>
+
+
+<div class="field" style="margin-top:12px">
+
+<label>3. Business Name:</label>
+
+<input type="text" name="business_name">
+
+<div class="hint">
+Business Name of Employer
+</div>
+
+</div>
+
+
+<div class="employer-cert">
+
+<strong>
+4. CERTIFICATION OF EMPLOYER:
+</strong>
+
+<p style="text-align:center;font-style:italic">
+
+"This is to certify that the required 3/6 monthly premium contributions plus at least 6 months contributions preceding the 3 months qualifying contributions within 12 month period prior to the first day of confinement (sufficient regularity) have been regularly remitted to PhilHealth. Moreover, the information supplied by the member or his/her representative on Part I are consistent with our available records."
+
+</p>
+
+
+<div class="grid-2">
+
+<div>
+
+    <div class="signature"></div>
+
+    <div class="signature-label">
+        Signature Over Printed Name of Employer/Authorized Representative
+    </div>
+
+</div>
+
+
+<div>
+
+    <div class="signature"></div>
+
+    <div class="signature-label">
+        Official Capacity/Designation
+    </div>
+
+</div>
+
+</div>
+
+
+<div class="row">
+
+Date Signed:
+
+<input type="date" name="employer_date_signed"
+style="max-width:170px">
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PART V -->
+
+<h2 class="section-title">
+PART V - FOR PHILHEALTH USE ONLY
+</h2>
+
+
+<section class="form-section">
+
+<div class="official-box">
+
+<div>
+
+Date Received:
+
+<br><br>
+
+☐ LHIO
+
+<br><br>
+
+☐ PRO
+
+</div>
+
+
+<div>
+
+By:
+
+<br><br><br>
+
+LHIO/PRO Signature Over Printed Name
+
+</div>
+
+</div>
+
+</section>
+
+
+</div>
+
+
+<!-- BUTTONS -->
+
+<div class="actions">
+
+<button type="button" class="secondary"
+onclick="document.getElementById('cf1Form').reset()">
+
+Clear Form
+
+</button>
+
+
+<button type="button" onclick="window.print()">
+
+Print Form
+
+</button>
+
+</div>
+
+</form>
+
+</body>
+</html>
